@@ -54,12 +54,6 @@ def request_check(request):
     product_id = request.POST.get("product_id", "").strip()
     comment = request.POST.get("comment", "").strip()
 
-def about(request):
-    return render(request, "catalog/about.html")
-
-def contacts(request):
-    return render(request, "catalog/contacts.html")
-
     errors = []
     if not phone:
         errors.append("Телефон")
@@ -85,3 +79,9 @@ def contacts(request):
     )
     messages.success(request, "Заявка отправлена! Мы свяжемся с вами в ближайшее время.")
     return redirect("request_form")
+
+def about(request):
+    return render(request, "catalog/about.html")
+
+def contacts(request):
+    return render(request, "catalog/contacts.html")
