@@ -1,0 +1,55 @@
+{% extends "catalog/base.html" %}
+{% block title %}ООО «Равелин» — Проверка формы{% endblock %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-9">
+    <div class="form-shell">
+      <div class="form-title">Валидация формы заявки</div>
+
+      <div class="alert alert-danger">
+        Пожалуйста, заполните обязательные поля: <b>{{ errors|join:", " }}</b>.
+      </div>
+
+      <form method="post" action="{% url 'request_check' %}" class="row g-3">
+        {% csrf_token %}
+
+        <div class="col-12 col-md-6">
+          <label class="form-label">Имя</label>
+          <input class="form-control" name="name" value="{{ data.name }}">
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label">Телефон (обязательно)</label>
+          <input class="form-control {% if 'Телефон' in errors %}border-danger{% endif %}" name="phone" value="{{ data.phone }}" placeholder="+7 (___) ___-__-__">
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label">Email (обязательно)</label>
+          <input class="form-control {% if 'Email' in errors %}border-danger{% endif %}" name="email" value="{{ data.email }}" placeholder="example@mail.ru">
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label">Интересующая модель</label>
+          <select class="form-select" name="product_id">
+            {% for p in products %}
+              <option value="{{ p.id }}" {% if data.product_id|add:"" == p.id|add:"" %}selected{% endif %}>{{ p.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Комментарий</label>
+          <textarea class="form-control" name="comment" rows="4">{{ data.comment }}</textarea>
+        </div>
+
+        <div class="col-12">
+          <button class="btn btn-primary">Исправить</button>
+          <a class="btn btn-outline-secondary ms-2" href="{% url 'request_form' %}">Назад к форме</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

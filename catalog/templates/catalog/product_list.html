@@ -1,0 +1,84 @@
+{% extends "catalog/base.html" %}
+{% block content %}
+
+<div class="row g-3">
+  <div class="col-12 col-lg-3">
+    <div class="panel">
+      <div class="filter-title">Фильтры</div>
+
+      <form method="get" class="d-grid gap-3">
+        <div>
+          <div class="label">Категория</div>
+          <select name="category" class="form-select">
+            <option value="">Все</option>
+            {% for c in categories %}
+              <option value="{{ c.id }}" {% if category_id|add:"" == c.id|add:"" %}selected{% endif %}>{{ c.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+  <div class="label">Ценовой диапазон</div>
+  <select class="form-select" name="price">
+    <option value="" {% if not price %}selected{% endif %}>Любой</option>
+    <option value="1" {% if price == "1" %}selected{% endif %}>До 25 000 ₽</option>
+    <option value="2" {% if price == "2" %}selected{% endif %}>25 000 – 40 000 ₽</option>
+    <option value="3" {% if price == "3" %}selected{% endif %}>Более 40 000 ₽</option>
+  </select>
+</div>
+
+<div>
+  <div class="label">Наличие</div>
+  <select class="form-select" name="avail">
+    <option value="" {% if not avail %}selected{% endif %}>Любое</option>
+    <option value="in" {% if avail == "in" %}selected{% endif %}>В наличии</option>
+    <option value="out" {% if avail == "out" %}selected{% endif %}>Нет в наличии</option>
+  </select>
+</div>
+
+
+        <button class="btn btn-primary">Применить</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-9">
+    <div class="panel mb-3 d-flex gap-2">
+      <span class="btn btn-sm btn-outline-secondary app-pill">Новинки</span>
+      <span class="btn btn-sm btn-outline-secondary app-pill">6 товаров на странице</span>
+    </div>
+
+    <div class="product-grid">
+      {% for product in page_obj.object_list %}
+        <div class="product-card">
+          <a class="product-img" href="{% url 'product_detail' product.id %}">
+         {% if product.image %}
+         <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img__img">
+        {% else %}
+         <div class="text-muted">Фото</div>
+        {% endif %}
+          </a>
+          <div class="product-body">
+            <div class="product-name">{{ product.name }}</div>
+            <div class="product-price">{{ product.price }} ₽</div>
+            <a class="product-link" href="{% url 'product_detail' product.id %}">Открыть карточку →</a>
+          </div>
+        </div>
+      {% empty %}
+        <div class="text-muted">Товары отсутствуют</div>
+      {% endfor %}
+    </div>
+
+    <nav class="mt-3 pager">
+      <ul class="pagination justify-content-center">
+        {% for p in page_obj.paginator.page_range %}
+          <li class="page-item {% if page_obj.number == p %}active{% endif %}">
+            <a class="page-link" href="?page={{ p }}{% if category_id %}&category={{ category_id }}{% endif %}">{{ p }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</div>
+
+{% endblock %}

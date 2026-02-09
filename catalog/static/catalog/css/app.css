@@ -1,0 +1,120 @@
+:root{
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --border: #dbe5f3;
+  --text: #1b2b44;
+  --muted: #6b7a90;
+  --primary: #2d6cdf;
+}
+
+body{ background: var(--bg); color: var(--text); }
+
+.app-header{
+  background: #f7f9fc;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+}
+.app-brand{ font-weight: 700; }
+.app-link{ color: var(--muted); text-decoration: none; }
+.app-link:hover{ color: var(--text); }
+.app-pill{
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+.app-page{ padding-top: 18px; padding-bottom: 30px; }
+
+.panel{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.filter-title{ font-weight: 700; margin-bottom: 10px; }
+.label{ font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+
+.product-grid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(240px, 1fr));
+  gap: 16px;
+}
+@media(max-width: 1100px){
+  .product-grid{ grid-template-columns: repeat(2, minmax(240px, 1fr)); }
+}
+@media(max-width: 720px){
+  .product-grid{ grid-template-columns: 1fr; }
+}
+
+.product-card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(20,40,80,.03);
+}
+
+.detail-img {
+  height: 320px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f2f6ff;
+  border: 1px solid #dbe6ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.detail-info {
+  border: 1px solid #dbe6ff;
+  border-radius: 14px;
+  padding: 18px;
+  background: #fff;
+}
+
+.detail-price {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.product-body{ padding: 12px 12px 14px; }
+.product-name{ font-weight: 700; margin-bottom: 4px; }
+.product-price{ font-weight: 800; margin-bottom: 6px; }
+.product-link{ color: var(--primary); text-decoration: none; }
+.product-link:hover{ text-decoration: underline; }
+
+.pager .page-link{ border-radius: 10px; }
+
+.form-shell{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+}
+.form-title{ font-weight: 800; margin-bottom: 16px; }
+
+/* ===== Catalog cards image ===== */
+.product-img{
+  display: block;              /* важно: теперь это <a> */
+  width: 100%;
+  height: 300px;               /* высота как на макете */
+  overflow: hidden;
+  border-radius: 14px 14px 0 0;
+  background: #e9f0ff;
+}
+
+.product-img__img{
+  width: 50%;
+  height: 100%;
+  object-fit: cover;           /* чтобы не сжималось */
+  object-position: 50% 50%;
+  display: block;
+}

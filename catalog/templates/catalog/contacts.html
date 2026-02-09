@@ -1,0 +1,40 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}Контакты — ООО «Равелин»{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-6">
+    <div class="panel">
+      <h2 class="form-title">Контакты</h2>
+
+      <p>
+        <strong>ООО «Равелин»</strong>
+      </p>
+
+      <p>
+        📍 Город: Москва  
+      </p>
+
+      <p>
+        📞 Телефон: <a href="tel:+79000000000">+7 (900) 000-00-00</a>
+      </p>
+
+      <p>
+        ✉️ Email: <a href="mailto:info@ravelin.ru">info@ravelin.ru</a>
+      </p>
+
+      <hr>
+
+      <p class="text-muted">
+        Вы также можете оставить заявку через форму на сайте,
+        и наш менеджер свяжется с вами.
+      </p>
+
+      <a href="{% url 'request_form' %}" class="btn btn-primary">
+        Оставить заявку
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

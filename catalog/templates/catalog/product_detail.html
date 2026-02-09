@@ -1,0 +1,58 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}{{ product.name }} — ООО «Равелин»{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-10">
+    <div class="panel">
+
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+          <div class="badge bg-light text-dark border">Входная дверь</div>
+          <h2 class="mt-2 mb-1">{{ product.name }}</h2>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <!-- LEFT: image -->
+        <div class="col-12 col-lg-6">
+          <div class="detail-img">
+            {% if product.image %}
+              <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+              <div class="text-muted">Фото отсутствует</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- RIGHT: info -->
+        <div class="col-12 col-lg-6">
+          <div class="detail-info">
+            <div class="detail-price">{{ product.price }} ₽</div>
+
+            <div class="text-muted mb-2">Описание</div>
+            <div class="mb-3">
+              {{ product.description|default:"Описание отсутствует." }}
+            </div>
+
+            <hr>
+
+            <div class="text-muted mb-2">Ключевые характеристики</div>
+            <ul class="mb-3">
+              <li>Категория: {{ product.category.name }}</li>
+              {% if product.thickness_mm %}<li>Толщина полотна: {{ product.thickness_mm }} мм</li>{% endif %}
+              {% if product.seals_count %}<li>Контуры уплотнения: {{ product.seals_count }}</li>{% endif %}
+              {% if product.finish %}<li>Отделка: {{ product.finish }}</li>{% endif %}
+            </ul>
+
+            <a class="btn btn-primary" href="{% url 'request_form' %}">Оставить заявку</a>
+            <a class="btn btn-outline-secondary ms-2" href="{% url 'product_list' %}">Назад в каталог</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
